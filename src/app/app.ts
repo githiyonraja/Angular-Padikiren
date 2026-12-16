@@ -5,10 +5,11 @@ import { Heading } from './shared/components/heading/heading/heading';
 import { User } from './shared/models/user.model';
 import { LoginCredentials } from './shared/models/loginCredentials.model';
 import { Counter } from './shared/components/counter/counter';
+import { OutputEvent } from './shared/components/output-event/output-event';
 
-
+  
 @Component({
-  imports: [SideBar, FormsModule, Heading, Counter],
+  imports: [SideBar, FormsModule, Heading, Counter, OutputEvent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -40,5 +41,12 @@ export class App {
   OnLogout() {
     console.log('Logout event received in App component');
     this.user.name = "";
+  }
+
+  parentMessage: string = '';
+
+  receiveMessage(message: string) {
+    this.parentMessage = message;
+    console.log('Message received from child component:', message);
   }
 }
