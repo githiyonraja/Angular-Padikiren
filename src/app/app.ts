@@ -7,10 +7,12 @@ import { LoginCredentials } from './shared/models/loginCredentials.model';
 import { Counter } from './shared/components/counter/counter';
 import { OutputEvent } from './shared/components/output-event/output-event';
 import { OutputSignal } from './shared/components/output-signal/output-signal';
+import { PaymentStatus, Status } from './shared/models/status.model';
+import { NgClass } from '@angular/common';
 
   
 @Component({
-  imports: [SideBar, FormsModule, Heading, Counter, OutputEvent, OutputSignal],
+  imports: [SideBar, FormsModule, Heading, Counter, OutputEvent, OutputSignal, NgClass],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -19,6 +21,18 @@ export class App {
   protected readonly title = signal('app');
 
   readonly count = signal(0);
+
+  // status: Status = {
+  //   success: 'Succeeded!',
+  //   failed: 'Failed!',
+  //   inProgress: 'In Progress'
+  // };
+
+  readonly paymentStatus = signal<PaymentStatus>('inProgress');
+
+  payNow(){
+    this.paymentStatus.set('failed');
+  }
 
   increment() {
     this.count.update((n) => n + 1);
@@ -57,4 +71,5 @@ export class App {
     this.messageFromOutputSignal = message;
     console.log('Message received from OutputSignal component:', message);
   }
+
 }

@@ -12,16 +12,19 @@
 <section class = "flex mt-16">
     <nav class = "w-3xs min-w-3xs sticky top-16 h-[calc(100vh-4rem)] bg-emerald-700 text-emerald-50 py-5 "><app-side-bar></app-side-bar></nav>
     <main class = "p-5">
-        <app-heading [user]="user"
+        <!-- <app-heading [user]="user"
         (credentialsSubmitted)="OnLogin($event)"
         (logout)="OnLogout()">
-        </app-heading>
+        </app-heading> -->
         <!-- <app-counter [counter]="count()"></app-counter>
         <button (click)="increment()" class = "bg-emerald-500 hover:bg-emerald-600 text-white py-2 px-4 rounded">Increment</button>
         <button (click)="decrement()" class = "bg-emerald-500 hover:bg-emerald-600 text-white py-2 px-4 rounded">Decrement</button> -->
         <!-- <app-output-event (messageEvent)="receiveMessage($event)"></app-output-event>
         <strong>Message from Child: {{parentMessage}}</strong> -->
-        <app-output-signal (messageEvent)="receiveMessageFromOutputSignal($event)"></app-output-signal>
-        <p>Message from OutputSignal: <strong>{{messageFromOutputSignal}}</strong></p>
+        <!-- <app-output-signal (messageEvent)="receiveMessageFromOutputSignal($event)"></app-output-signal>
+        <p>Message from OutputSignal: <strong>{{messageFromOutputSignal}}</strong></p> -->
+        <!-- <p [ngClass]="{success: status.success, failed: status.failed, inProgress: status.inProgress}">Payment status</p> -->
+        <button (click)="payNow()" class="bg-emerald-500 hover:bg-emerald-600 text-white py-2 px-4 rounded">Pay Now</button>
+        <p class="mt-3" [ngClass]="paymentStatus()">{{ status[paymentStatus()] }}</p>
     </main> 
 </section>
