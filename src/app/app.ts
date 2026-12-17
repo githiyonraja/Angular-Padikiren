@@ -6,10 +6,11 @@ import { User } from './shared/models/user.model';
 import { LoginCredentials } from './shared/models/loginCredentials.model';
 import { Counter } from './shared/components/counter/counter';
 import { OutputEvent } from './shared/components/output-event/output-event';
+import { OutputSignal } from './shared/components/output-signal/output-signal';
 
   
 @Component({
-  imports: [SideBar, FormsModule, Heading, Counter, OutputEvent],
+  imports: [SideBar, FormsModule, Heading, Counter, OutputEvent, OutputSignal],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -48,5 +49,12 @@ export class App {
   receiveMessage(message: string) {
     this.parentMessage = message;
     console.log('Message received from child component:', message);
+  }
+
+  messageFromOutputSignal: string = '';
+
+  receiveMessageFromOutputSignal(message: string) {
+    this.messageFromOutputSignal = message;
+    console.log('Message received from OutputSignal component:', message);
   }
 }
